@@ -1,0 +1,136 @@
+{
+	Tools = ordered() {
+		PopTag = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Username = InstanceInput { SourceOp = "PT_Label", Source = "StyledText", Name = "Username", },
+				Position = InstanceInput { SourceOp = "PT_Pop", Source = "Center", Name = "Tag Point (track this)", DefaultX = 0.5, DefaultY = 0.45, },
+				HdrTiming = InstanceInput { SourceOp = "PT_Pop", Source = "HdrTiming", },
+				Delay = InstanceInput { SourceOp = "PT_Pop", Source = "Delay", Default = 5, },
+				InTime = InstanceInput { SourceOp = "PT_Pop", Source = "InTime", Default = 8, },
+				HoldTime = InstanceInput { SourceOp = "PT_Pop", Source = "HoldTime", Default = 16, },
+				OutTime = InstanceInput { SourceOp = "PT_Pop", Source = "OutTime", Default = 6, },
+				Overshoot = InstanceInput { SourceOp = "PT_Pop", Source = "Overshoot", Default = 1.4, },
+				HdrLook = InstanceInput { SourceOp = "PT_Pop", Source = "HdrLook", },
+				TagSize = InstanceInput { SourceOp = "PT_Pop", Source = "TagSize", Default = 0.5, },
+				Pointer = InstanceInput { SourceOp = "PT_Pop", Source = "Pointer", Default = 0, },
+				BoxOpacity = InstanceInput { SourceOp = "PT_BoxFade", Source = "Gain", Name = "Background Opacity", Default = 0.85, MinScale = 0, MaxScale = 1, MinAllowed = 0, MaxAllowed = 1, },
+				BoxR = InstanceInput { SourceOp = "PT_PointerFill", Source = "TopLeftRed", Name = "Box Color", ControlGroup = 30, Default = 0.071, },
+				BoxG = InstanceInput { SourceOp = "PT_PointerFill", Source = "TopLeftGreen", ControlGroup = 30, Default = 0.086, },
+				BoxB = InstanceInput { SourceOp = "PT_PointerFill", Source = "TopLeftBlue", ControlGroup = 30, Default = 0.098, },
+				TextR = InstanceInput { SourceOp = "PT_Label", Source = "Red1", Name = "Text Color", ControlGroup = 31, Default = 0.961, },
+				TextG = InstanceInput { SourceOp = "PT_Label", Source = "Green1", ControlGroup = 31, Default = 0.969, },
+				TextB = InstanceInput { SourceOp = "PT_Label", Source = "Blue1", ControlGroup = 31, Default = 0.98, },
+			},
+			Outputs = {
+				Output = InstanceOutput { SourceOp = "PT_Over", Source = "Output", },
+			},
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PT_Label = TextPlus {
+					Inputs = {
+						GlobalOut = Input { Value = 1000000 },
+						UseFrameFormatSettings = Input { Value = 1 },
+						StyledText = Input { Value = "woahpaolo" },
+						Font = Input { Value = "Helvetica Neue" },
+						Style = Input { Value = "Medium" },
+						Size = Input { Value = 0.032 },
+						Center = Input { Expression = "Point(0.5, 0.5 - (1-2*PT_Pop.Pointer)*PT_Pop.Gap)" },
+						Red1 = Input { Value = 0.961 },
+						Green1 = Input { Value = 0.969 },
+						Blue1 = Input { Value = 0.98 },
+					},
+				},
+				PT_Box = TextPlus {
+					Inputs = {
+						GlobalOut = Input { Value = 1000000 },
+						UseFrameFormatSettings = Input { Value = 1 },
+						StyledText = Input { Expression = "PT_Label.StyledText" },
+						Font = Input { Expression = "PT_Label.Font" },
+						Style = Input { Expression = "PT_Label.Style" },
+						Size = Input { Expression = "PT_Label.Size" },
+						Center = Input { Expression = "Point(0.5, 0.5 - (1-2*PT_Pop.Pointer)*PT_Pop.Gap)" },
+						ElementShape1 = Input { Value = 2 },
+						Level1 = Input { Value = 1 },
+						ExtendHorizontal1 = Input { Value = 0.42 },
+						ExtendVertical1 = Input { Value = 0.3 },
+						Round1 = Input { Value = 0.25 },
+						Red1 = Input { Expression = "PT_PointerFill.TopLeftRed" },
+						Green1 = Input { Expression = "PT_PointerFill.TopLeftGreen" },
+						Blue1 = Input { Expression = "PT_PointerFill.TopLeftBlue" },
+					},
+				},
+				PT_PointerMask = TriangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1 },
+						Point1 = Input { Expression = "Point(0.5, 0.5)" },
+						Point2 = Input { Expression = "Point(0.5 - PT_Pop.PW*(comp:GetPrefs(\"Comp.FrameFormat.Height\")/comp:GetPrefs(\"Comp.FrameFormat.Width\")), 0.5 - (1-2*PT_Pop.Pointer)*(PT_Pop.PH+0.0015))" },
+						Point3 = Input { Expression = "Point(0.5 + PT_Pop.PW*(comp:GetPrefs(\"Comp.FrameFormat.Height\")/comp:GetPrefs(\"Comp.FrameFormat.Width\")), 0.5 - (1-2*PT_Pop.Pointer)*(PT_Pop.PH+0.0015))" },
+					},
+				},
+				PT_PointerFill = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1 },
+						TopLeftRed = Input { Value = 0.071 },
+						TopLeftGreen = Input { Value = 0.086 },
+						TopLeftBlue = Input { Value = 0.098 },
+						EffectMask = Input { SourceOp = "PT_PointerMask", Source = "Mask" },
+					},
+				},
+				PT_Shape = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PT_Box", Source = "Output" },
+						Foreground = Input { SourceOp = "PT_PointerFill", Source = "Output" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+				},
+				PT_BoxFade = BrightnessContrast {
+					Inputs = {
+						Alpha = Input { Value = 1 },
+						Gain = Input { Value = 0.85 },
+						Input = Input { SourceOp = "PT_Shape", Source = "Output" },
+					},
+				},
+				PT_Tag = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "PT_BoxFade", Source = "Output" },
+						Foreground = Input { SourceOp = "PT_Label", Source = "Output" },
+						PerformDepthMerge = Input { Value = 0 },
+					},
+				},
+				PT_Pop = Transform {
+					UserControls = ordered() {
+						HdrTiming = { LINKID_DataType = "Number", INPID_InputControl = "LabelControl", LBLC_DropDownButton = false, INP_External = false, INP_Passive = true, ICS_ControlPage = "Controls", LINKS_Name = "Timing" },
+						Delay = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 5, INP_Integer = true, INP_MinScale = 0, INP_MaxScale = 300, INP_MinAllowed = 0, LINKS_Name = "Start Delay (frames)" },
+						InTime = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 8, INP_Integer = true, INP_MinScale = 0, INP_MaxScale = 36, INP_MinAllowed = 1, LINKS_Name = "Pop In (frames)" },
+						HoldTime = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 16, INP_Integer = true, INP_MinScale = 0, INP_MaxScale = 240, INP_MinAllowed = 0, LINKS_Name = "Hold (frames)" },
+						OutTime = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 6, INP_Integer = true, INP_MinScale = 0, INP_MaxScale = 36, INP_MinAllowed = 1, LINKS_Name = "Pop Out (frames)" },
+						Overshoot = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 1.4, INP_MinScale = 0, INP_MaxScale = 3, INP_MinAllowed = 0, LINKS_Name = "Overshoot" },
+						HdrLook = { LINKID_DataType = "Number", INPID_InputControl = "LabelControl", LBLC_DropDownButton = false, INP_External = false, INP_Passive = true, ICS_ControlPage = "Controls", LINKS_Name = "Look" },
+						TagSize = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 0.5, INP_MinScale = 0.2, INP_MaxScale = 3, INP_MinAllowed = 0.01, LINKS_Name = "Size" },
+						Pointer = { LINKID_DataType = "Number", INPID_InputControl = "ComboControl", ICS_ControlPage = "Controls", INP_Default = 0, INP_Integer = true, { CCS_AddString = "Top (tag hangs below the point)" }, { CCS_AddString = "Bottom (tag sits above the point)" }, LINKS_Name = "Pointer" },
+						Tsec = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 0, INP_MinScale = 0, INP_MaxScale = 10, IC_Visible = false, LINKS_Name = "Clip Frame" },
+						Gap = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 0.05, INP_MinScale = 0, INP_MaxScale = 0.2, IC_Visible = false, LINKS_Name = "Gap" },
+						PH = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 0.011, INP_MinScale = 0, INP_MaxScale = 0.05, IC_Visible = false, LINKS_Name = "Pointer Height" },
+						PW = { LINKID_DataType = "Number", INPID_InputControl = "SliderControl", ICS_ControlPage = "Controls", INP_Default = 0.012, INP_MinScale = 0, INP_MaxScale = 0.05, IC_Visible = false, LINKS_Name = "Pointer Half Width" },
+					},
+					Inputs = {
+						Input = Input { SourceOp = "PT_Tag", Source = "Output" },
+						Center = Input { Value = { 0.5, 0.45 } },
+						Pivot = Input { Value = { 0.5, 0.5 } },
+						Tsec = Input { Expression = "time - comp.RenderStart" },
+						Size = Input { Expression = "TagSize*(1 + (Overshoot+1)*(min(max((Tsec-Delay)/max(InTime,0.01),0),1)-1)^3 + Overshoot*(min(max((Tsec-Delay)/max(InTime,0.01),0),1)-1)^2)*(1-min(max((Tsec-Delay-InTime-HoldTime)/max(OutTime,0.01),0),1)^3)" },
+					},
+				},
+				PT_Over = BrightnessContrast {
+					Inputs = {
+						Alpha = Input { Value = 1 },
+						Gain = Input { Expression = "min(min(max((PT_Pop.Tsec-PT_Pop.Delay)/max(PT_Pop.InTime,0.01),0),1)*3,1)*(1-min(max((PT_Pop.Tsec-PT_Pop.Delay-PT_Pop.InTime-PT_Pop.HoldTime)/max(PT_Pop.OutTime,0.01),0),1)^2)" },
+						Input = Input { SourceOp = "PT_Pop", Source = "Output" },
+					},
+				},
+			},
+		},
+	},
+	ActiveTool = "PopTag",
+}
