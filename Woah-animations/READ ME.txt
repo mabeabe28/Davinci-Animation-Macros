@@ -1,0 +1,158 @@
+WOAH-ANIMATIONS - READ ME
+=========================
+
+Paolo's Fusion animations for DaVinci Resolve.
+Last updated: 7 December 2026
+
+
+1. THE GOLDEN RULE
+------------------
+This folder is the ONE master copy:
+
+  ~/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Macros/Woah-animations
+
+It is also a git repo (Davinci-Animation-Macros), via the parent Macros folder.
+Never keep separate copies anywhere else. Other places only LINK to folders in here,
+so any update made here shows up everywhere straight away.
+
+After adding, renaming or moving anything: restart Resolve to see it.
+
+
+2. FOLDER LAYOUT
+----------------
+  Titles/          Text animations that go on the timeline like titles
+                   -> linked into Edit page > Effects > Titles > Woah-animations
+  Animations/      Stand-alone overlays and graphics (no clip needed underneath)
+                   -> linked into Edit page > Effects > Generators > Woah-animations
+                   New Fusion effects go in here by default.
+  Animations/Brands/  Brand-specific animations, named brand first
+                   (e.g. "Radisson Blu Intro"). Shows inside Generators too.
+  Effects/         Effects that need a clip/footage fed into them (e.g. Glowing Person)
+                   -> NOT linked. Use them on the Fusion page.
+
+Everything in every folder is also available on the Fusion page:
+  right-click > Add Tool > Macro > Woah-animations
+
+
+3. LINKING (setting up a computer, or adding a new link)
+--------------------------------------------------------
+Links are macOS symbolic links (not Finder aliases, which Resolve ignores).
+
+Open Terminal and paste these.
+
+  F="$HOME/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion"
+
+Titles folder -> Edit page Titles:
+  mkdir -p "$F/Templates/Edit/Titles"
+  ln -s "$F/Macros/Woah-animations/Titles" "$F/Templates/Edit/Titles/Woah-animations"
+
+Animations folder -> Edit page Generators:
+  mkdir -p "$F/Templates/Edit/Generators"
+  ln -s "$F/Macros/Woah-animations/Animations" "$F/Templates/Edit/Generators/Woah-animations"
+
+(Optional) Effects folder -> Edit page Effects:
+  mkdir -p "$F/Templates/Edit/Effects"
+  ln -s "$F/Macros/Woah-animations/Effects" "$F/Templates/Edit/Effects/Woah-animations"
+
+To check a link:   ls -l "$F/Templates/Edit/Titles"
+To remove a link:  rm "$F/Templates/Edit/Titles/Woah-animations"
+  (Removing a link only removes the shortcut. The real files in Macros are untouched.
+   Do NOT add a slash at the end of the path, or you target the folder's contents.)
+
+On a new computer: get the Macros folder first (clone the git repo into
+Fusion/Macros), then run the link commands above, then restart Resolve.
+
+Note: a few animations use image files with full file paths (see below). If you
+move those files, or use a different Mac user name, re-pick the image in the
+animation's settings.
+
+
+4. GOOD TO KNOW (all of them)
+-----------------------------
+- Clips from the Edit page library drop in at 5 seconds. Stretch them to the
+  length listed below, or the animation gets cut off.
+- Copies already on a timeline keep the version they were made with. Updating a
+  macro here does not change clips already in your edits.
+- Backgrounds are transparent unless an animation has a Background setting, so
+  they sit straight on top of your footage.
+- Settings use plain section headers.
+
+
+5. EACH ANIMATION
+-----------------
+
+TITLES/
+-------
+Sentence Reveal
+  A sentence appears word by word. Two styles (Animation Style):
+  - Focus Reveal: words pop on blurred, then the whole line pulls into focus.
+    Blur, Hold Blurred After Last Word and Focus Pull control the focus.
+  - Slide In: each word fades in fast and slides into place (Direction:
+    Left/Right/Down/Up). Slide Distance default 0.06. Word Fade sets how long each
+    word's move lasts (the fade takes the first half).
+    Stagger Overlap: 0 = one word at a time; higher = words come in while the
+    previous ones are still moving (0.4-0.6 is a good start).
+  Scatter options spread words around the frame (justified style available).
+  No fade at the end by default, so the text can stay up.
+
+Day Count Roll
+  (500) Days of Summer style rolling counter. Set start and end number or date.
+  Motion Blur (0 = off) is OFF by default to keep it light; around 0.3 gives
+  the blurred roll.
+
+Pop Tag
+  Instagram-style tag that grows in and shrinks back. It is a generator with an
+  output only: on the Fusion page, Merge it over your clip and track
+  "Tag Point (track this)" to the person. Timing sliders are in frames.
+  Use several with different start delays for multiple people.
+
+ANIMATIONS/
+-----------
+Make It Make Sense - Brain Dump   (10 s)
+  Long paragraph of ideas, themes highlight in green/red/amber, the rest fades,
+  then a theme line appears. Edit Label, Theme, fonts and colours.
+  IMPORTANT: the highlights are positioned for the current paragraph. If you
+  change the paragraph text, ask Claude to regenerate it so highlights line up.
+
+Make It Make Sense - Notes App    (8.5 s)
+  "+ Add Note" button press, a note card types out a title and body, taps Done
+  and collapses. Edit Button Label, Note Title, Note Body, Done Label, Title
+  Size, Body Size, Button Text Size and colours. The card is a fixed size, so a
+  very long or very large body can run past the bottom.
+
+Make It Make Sense - Ready To Film (6.5 s)
+  "Ready to film" report card: label, title, a drawn line, three rows with
+  dots, footer. Edit the text in Label, Title, Row 1-3, Footer, plus colours.
+
+Photo Stack Spread
+  Three photos stack then spread. Pick each image with Photo 1/2/3 (these are
+  file links to images on disk, not clips from the timeline).
+
+Safe Zones
+  Overlay of platform safe zones for checking framing. Turn individual zones
+  on/off in its settings. Put it on a top track and disable it before export.
+
+ANIMATIONS/BRANDS/
+------------------
+Claude Prompt Box     Claude prompt box that animates in and grows with the
+                      prompt. Edit Greeting, Prompt, Model Name, labels, fonts.
+Gemini Prompt Box     Google Gemini prompt box with its colour animation.
+Gemini Magic Capture  Gemini "processing" pill with dots, then finished text.
+Adobe Creative Park Map   Adobe Creative Park map board. Edit Title and board
+                      background opacity.
+Adobe Max Schedule    Adobe MAX schedule card: date, time zone line, two
+                      session boxes, colours, fonts and sizes.
+Radisson Blu Intro / Outro   Radisson Blu intro and outro. Logo Image is a file
+                      link: re-pick the logo file if it has moved.
+Radisson Red Intro / Outro   Radisson RED intro and outro (city name, hero
+                      message, partner, website). Custom Logo Image is a file link.
+Sky Voice             Sky OS voice animation (logo, orb, "Hello..." text).
+                      Uses the "Sky Voice Assets" folder next to it, so keep that
+                      folder with it. If the logo goes missing, re-pick Logo PNG.
+
+EFFECTS/
+--------
+Glowing Person
+  Makes a masked person glow with an aura. Needs your clip in "Footage" and a
+  mask (e.g. Magic Mask) in "Mask", so use it on the Fusion page. Controls for
+  body whiteness/saturation, edge softness, glow and aura size/strength/colour.
