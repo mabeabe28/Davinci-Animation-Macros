@@ -1,0 +1,397 @@
+{
+	Tools = ordered() {
+		MIMS_ReadyToFilm = MacroOperator {
+			CtrlWZoom = false,
+			Inputs = ordered() {
+				Input1 = InstanceInput { SourceOp = "ReportLabel", Source = "StyledText", Name = "Label", },
+				Input2 = InstanceInput { SourceOp = "ReportTitle", Source = "StyledText", Name = "Title", },
+				Input3 = InstanceInput { SourceOp = "Row1", Source = "StyledText", Name = "Row 1", },
+				Input4 = InstanceInput { SourceOp = "Row2", Source = "StyledText", Name = "Row 2", },
+				Input5 = InstanceInput { SourceOp = "Row3", Source = "StyledText", Name = "Row 3", },
+				Input6 = InstanceInput { SourceOp = "ReportFooter", Source = "StyledText", Name = "Footer", },
+				Input7 = InstanceInput { SourceOp = "PaletteInk", Source = "TopLeftRed", Name = "Text", ControlGroup = 1, },
+				Input8 = InstanceInput { SourceOp = "PaletteInk", Source = "TopLeftGreen", ControlGroup = 1, },
+				Input9 = InstanceInput { SourceOp = "PaletteInk", Source = "TopLeftBlue", ControlGroup = 1, },
+				Input10 = InstanceInput { SourceOp = "PaletteAmber", Source = "TopLeftRed", Name = "Label Colour", ControlGroup = 2, },
+				Input11 = InstanceInput { SourceOp = "PaletteAmber", Source = "TopLeftGreen", ControlGroup = 2, },
+				Input12 = InstanceInput { SourceOp = "PaletteAmber", Source = "TopLeftBlue", ControlGroup = 2, },
+				Input13 = InstanceInput { SourceOp = "PaletteGreen", Source = "TopLeftRed", Name = "Accent", ControlGroup = 3, },
+				Input14 = InstanceInput { SourceOp = "PaletteGreen", Source = "TopLeftGreen", ControlGroup = 3, },
+				Input15 = InstanceInput { SourceOp = "PaletteGreen", Source = "TopLeftBlue", ControlGroup = 3, },
+			},
+			Outputs = { MainOutput1 = InstanceOutput { SourceOp = "Merge25", Source = "Output", }, },
+			ViewInfo = GroupInfo { Pos = { 0, 0 } },
+			Tools = ordered() {
+				PaletteInk = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.956863, },
+						TopLeftGreen = Input { Value = 0.945098, },
+						TopLeftBlue = Input { Value = 0.870588, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 0 } },
+				},
+				PaletteAmber = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.94902, },
+						TopLeftGreen = Input { Value = 0.8, },
+						TopLeftBlue = Input { Value = 0.560784, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 0 } },
+				},
+				PaletteGreen = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.505882, },
+						TopLeftGreen = Input { Value = 0.698039, },
+						TopLeftBlue = Input { Value = 0.603922, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 0 } },
+				},
+				Base = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.0, },
+						TopLeftGreen = Input { Value = 0.0, },
+						TopLeftBlue = Input { Value = 0.0, },
+						TopLeftAlpha = Input { Value = 0.0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 0 } },
+				},
+				ReportLabel = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						StyledText = Input { Value = "MAKE IT MAKE SENSE", },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Medium", },
+						Size = Input { Value = 0.0175, },
+						Center = Input { Value = { 0.25, 0.67 }, },
+						Red1 = Input { Value = 0.94902, Expression = "PaletteAmber.TopLeftRed", },
+						Green1 = Input { Value = 0.8, Expression = "PaletteAmber.TopLeftGreen", },
+						Blue1 = Input { Value = 0.560784, Expression = "PaletteAmber.TopLeftBlue", },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+						CharacterSpacing = Input { Value = 1.3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 0 } },
+				},
+				Spline1 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[7] = { 0.0, RH = { 8.12, 1.0 } },
+						[14] = { 1.0, LH = { 9.1, 1.0 } },
+					}
+				},
+				Merge2 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Base", Source = "Output", },
+						Foreground = Input { SourceOp = "ReportLabel", Source = "Output", },
+						Blend = Input { SourceOp = "Spline1", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 770, 0 } },
+				},
+				Spline3 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[11] = { 0.05044, RH = { 13.88, 0.052 } },
+						[29] = { 0.052, LH = { 16.4, 0.052 } },
+					}
+				},
+				ReportTitle = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						StyledText = Input { Value = "Ready to film", },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Medium", },
+						Size = Input { SourceOp = "Spline3", Source = "Value", },
+						Center = Input { Value = { 0.25, 0.583333 }, },
+						Red1 = Input { Value = 0.956863, Expression = "PaletteInk.TopLeftRed", },
+						Green1 = Input { Value = 0.945098, Expression = "PaletteInk.TopLeftGreen", },
+						Blue1 = Input { Value = 0.870588, Expression = "PaletteInk.TopLeftBlue", },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 990, 0 } },
+				},
+				Spline4 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[11] = { 0.0, RH = { 13.08, 1.0 } },
+						[24] = { 1.0, LH = { 14.9, 1.0 } },
+					}
+				},
+				Merge5 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge2", Source = "Output", },
+						Foreground = Input { SourceOp = "ReportTitle", Source = "Output", },
+						Blend = Input { SourceOp = "Spline4", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 40 } },
+				},
+				Spline6 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[26] = { 0.0, RH = { 27.92, 0.5 } },
+						[38] = { 0.5, LH = { 29.6, 0.5 } },
+					}
+				},
+				RectangleMask7 = RectangleMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						Center = Input { Value = { 0.5, 0.5244 }, },
+						Width = Input { SourceOp = "Spline6", Source = "Value", },
+						Height = Input { Value = 0.0025, },
+						CornerRadius = Input { Value = 0.0, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 40 } },
+				},
+				Rule = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.956863, Expression = "PaletteInk.TopLeftRed", },
+						TopLeftGreen = Input { Value = 0.945098, Expression = "PaletteInk.TopLeftGreen", },
+						TopLeftBlue = Input { Value = 0.870588, Expression = "PaletteInk.TopLeftBlue", },
+						TopLeftAlpha = Input { Value = 1.0, },
+						EffectMask = Input { SourceOp = "RectangleMask7", Source = "Mask", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 40 } },
+				},
+				Merge8 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge5", Source = "Output", },
+						Foreground = Input { SourceOp = "Rule", Source = "Output", },
+						Blend = Input { Value = 0.25, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 40 } },
+				},
+				Spline9 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[43] = { 0.0, RH = { 44.12, 0.02025 } },
+						[50] = { 0.02025, LH = { 45.1, 0.02025 } },
+					}
+				},
+				EllipseMask10 = EllipseMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						Center = Input { Value = { 0.2635, 0.47193 }, },
+						Width = Input { SourceOp = "Spline9", Source = "Value", },
+						Height = Input { SourceOp = "Spline9", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 770, 40 } },
+				},
+				Tick1 = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.505882, Expression = "PaletteGreen.TopLeftRed", },
+						TopLeftGreen = Input { Value = 0.698039, Expression = "PaletteGreen.TopLeftGreen", },
+						TopLeftBlue = Input { Value = 0.603922, Expression = "PaletteGreen.TopLeftBlue", },
+						TopLeftAlpha = Input { Value = 1.0, },
+						EffectMask = Input { SourceOp = "EllipseMask10", Source = "Mask", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 880, 40 } },
+				},
+				Merge11 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge8", Source = "Output", },
+						Foreground = Input { SourceOp = "Tick1", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 990, 40 } },
+				},
+				Row1 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						StyledText = Input { Value = "My backlog is too fire to let go", },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Regular", },
+						Size = Input { Value = 0.027, },
+						Center = Input { Value = { 0.2932, 0.47058 }, },
+						Red1 = Input { Value = 0.956863, Expression = "PaletteInk.TopLeftRed", },
+						Green1 = Input { Value = 0.945098, Expression = "PaletteInk.TopLeftGreen", },
+						Blue1 = Input { Value = 0.870588, Expression = "PaletteInk.TopLeftBlue", },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 0, 80 } },
+				},
+				Spline12 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[41] = { 0.0, RH = { 42.28, 1.0 } },
+						[49] = { 1.0, LH = { 43.4, 1.0 } },
+					}
+				},
+				Merge13 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge11", Source = "Output", },
+						Foreground = Input { SourceOp = "Row1", Source = "Output", },
+						Blend = Input { SourceOp = "Spline12", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 80 } },
+				},
+				Spline14 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[51] = { 0.0, RH = { 52.12, 0.02025 } },
+						[58] = { 0.02025, LH = { 53.1, 0.02025 } },
+					}
+				},
+				EllipseMask15 = EllipseMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						Center = Input { Value = { 0.2635, 0.38913 }, },
+						Width = Input { SourceOp = "Spline14", Source = "Value", },
+						Height = Input { SourceOp = "Spline14", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 80 } },
+				},
+				Tick2 = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.505882, Expression = "PaletteGreen.TopLeftRed", },
+						TopLeftGreen = Input { Value = 0.698039, Expression = "PaletteGreen.TopLeftGreen", },
+						TopLeftBlue = Input { Value = 0.603922, Expression = "PaletteGreen.TopLeftBlue", },
+						TopLeftAlpha = Input { Value = 1.0, },
+						EffectMask = Input { SourceOp = "EllipseMask15", Source = "Mask", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 550, 80 } },
+				},
+				Merge16 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge13", Source = "Output", },
+						Foreground = Input { SourceOp = "Tick2", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 660, 80 } },
+				},
+				Row2 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						StyledText = Input { Value = "I have all the gear, I just need ideas", },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Regular", },
+						Size = Input { Value = 0.027, },
+						Center = Input { Value = { 0.2932, 0.38778 }, },
+						Red1 = Input { Value = 0.956863, Expression = "PaletteInk.TopLeftRed", },
+						Green1 = Input { Value = 0.945098, Expression = "PaletteInk.TopLeftGreen", },
+						Blue1 = Input { Value = 0.870588, Expression = "PaletteInk.TopLeftBlue", },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 770, 80 } },
+				},
+				Spline17 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[49] = { 0.0, RH = { 50.44, 1.0 } },
+						[58] = { 1.0, LH = { 51.7, 1.0 } },
+					}
+				},
+				Merge18 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge16", Source = "Output", },
+						Foreground = Input { SourceOp = "Row2", Source = "Output", },
+						Blend = Input { SourceOp = "Spline17", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 990, 80 } },
+				},
+				Spline19 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[60] = { 0.0, RH = { 61.12, 0.02025 } },
+						[67] = { 0.02025, LH = { 62.1, 0.02025 } },
+					}
+				},
+				EllipseMask20 = EllipseMask {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						Center = Input { Value = { 0.2635, 0.30633 }, },
+						Width = Input { SourceOp = "Spline19", Source = "Value", },
+						Height = Input { SourceOp = "Spline19", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 110, 120 } },
+				},
+				Tick3 = Background {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						TopLeftRed = Input { Value = 0.505882, Expression = "PaletteGreen.TopLeftRed", },
+						TopLeftGreen = Input { Value = 0.698039, Expression = "PaletteGreen.TopLeftGreen", },
+						TopLeftBlue = Input { Value = 0.603922, Expression = "PaletteGreen.TopLeftBlue", },
+						TopLeftAlpha = Input { Value = 1.0, },
+						EffectMask = Input { SourceOp = "EllipseMask20", Source = "Mask", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 220, 120 } },
+				},
+				Merge21 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge18", Source = "Output", },
+						Foreground = Input { SourceOp = "Tick3", Source = "Output", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 330, 120 } },
+				},
+				Row3 = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						StyledText = Input { Value = "Systems over motivation", },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Regular", },
+						Size = Input { Value = 0.027, },
+						Center = Input { Value = { 0.2932, 0.30498 }, },
+						Red1 = Input { Value = 0.956863, Expression = "PaletteInk.TopLeftRed", },
+						Green1 = Input { Value = 0.945098, Expression = "PaletteInk.TopLeftGreen", },
+						Blue1 = Input { Value = 0.870588, Expression = "PaletteInk.TopLeftBlue", },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 440, 120 } },
+				},
+				Spline22 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[58] = { 0.0, RH = { 59.28, 1.0 } },
+						[66] = { 1.0, LH = { 60.4, 1.0 } },
+					}
+				},
+				Merge23 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge21", Source = "Output", },
+						Foreground = Input { SourceOp = "Row3", Source = "Output", },
+						Blend = Input { SourceOp = "Spline22", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 660, 120 } },
+				},
+				ReportFooter = TextPlus {
+					Inputs = {
+						UseFrameFormatSettings = Input { Value = 1, },
+						StyledText = Input { Value = "3 ideas  ·  1 bigger story", },
+						Font = Input { Value = "Helvetica Neue", },
+						Style = Input { Value = "Medium", },
+						Size = Input { Value = 0.02275, },
+						Center = Input { Value = { 0.25, 0.23046 }, },
+						Red1 = Input { Value = 0.505882, Expression = "PaletteGreen.TopLeftRed", },
+						Green1 = Input { Value = 0.698039, Expression = "PaletteGreen.TopLeftGreen", },
+						Blue1 = Input { Value = 0.603922, Expression = "PaletteGreen.TopLeftBlue", },
+						HorizontalLeftCenterRight = Input { Value = -1, },
+						HorizontalJustificationNew = Input { Value = 3, },
+					},
+					ViewInfo = OperatorInfo { Pos = { 770, 120 } },
+				},
+				Spline24 = BezierSpline {
+					SplineColor = { Red = 205, Green = 205, Blue = 205 },
+					KeyFrames = {
+						[77] = { 0.0, RH = { 78.44, 1.0 } },
+						[86] = { 1.0, LH = { 79.7, 1.0 } },
+					}
+				},
+				Merge25 = Merge {
+					Inputs = {
+						Background = Input { SourceOp = "Merge23", Source = "Output", },
+						Foreground = Input { SourceOp = "ReportFooter", Source = "Output", },
+						Blend = Input { SourceOp = "Spline24", Source = "Value", },
+					},
+					ViewInfo = OperatorInfo { Pos = { 990, 120 } },
+				},
+			},
+		},
+	},
+}

@@ -180,7 +180,7 @@
 							SourceOp = "PS_WindowCut",
 							Source = "Mask"
 						},
-						Detail = Input { Value = 10 },
+						Detail = Input { Value = 4 },
 						Width = Input { Value = 1500 },
 						XScale = Input { Value = 85 },
 						Contrast = Input { Value = 1.6 }

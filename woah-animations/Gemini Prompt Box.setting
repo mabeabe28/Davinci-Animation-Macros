@@ -311,7 +311,7 @@
 				GPB_GBlur = Blur {
 					CtrlWZoom = false,
 					Inputs = {
-						Filter = Input { Value = FuID { "Gaussian" }, },
+						Filter = Input { Value = FuID { "Fast Gaussian" }, },
 						XBlurSize = Input { Value = 6, Expression = "10 * GPB_Ctrl.GlowSoft * GPB_Ctrl.Scale", },
 						Input = Input { SourceOp = "GPB_GM3", Source = "Output", },
 					},

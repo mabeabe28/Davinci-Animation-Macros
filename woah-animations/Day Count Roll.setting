@@ -15,7 +15,6 @@
 				Delay = InstanceInput { SourceOp = "DC_Ctrl", Source = "Delay", Default = 0.5, },
 				Dur = InstanceInput { SourceOp = "DC_Ctrl", Source = "Dur", Default = 0.8, },
 				Ease = InstanceInput { SourceOp = "DC_Ctrl", Source = "Ease", Default = 0, },
-				MB = InstanceInput { SourceOp = "DC_Ctrl", Source = "MB", Default = 0.3, },
 				WidthT = InstanceInput { SourceOp = "DC_Ctrl", Source = "WidthT", Default = 0.4, },
 				LblLook = InstanceInput { SourceOp = "DC_Ctrl", Source = "LblLook", },
 				Font = InstanceInput { SourceOp = "DC_A1", Source = "Font", ControlGroup = 2, },
@@ -55,7 +54,7 @@
 						Delay = Input { Value = 0.5, },
 						Dur = Input { Value = 0.8, },
 						Ease = Input { Value = 0, },
-						MB = Input { Value = 0.3, },
+						MB = Input { Value = 0, },
 						WidthT = Input { Value = 0.4, },
 						DigitSp = Input { Value = 1.3, },
 						SepW = Input { Value = 0.55, },
@@ -254,11 +253,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 198 } },
 				},
 				DC_Bl1 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[1] or p1[1] or 0 if per == 0 then per = p1[1] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R1", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 198 } },
@@ -307,11 +303,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 264 } },
 				},
 				DC_Bl2 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[2] or p1[2] or 0 if per == 0 then per = p1[2] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R2", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 264 } },
@@ -369,11 +362,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 330 } },
 				},
 				DC_Bl3 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[3] or p1[3] or 0 if per == 0 then per = p1[3] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R3", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 330 } },
@@ -431,11 +421,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 396 } },
 				},
 				DC_Bl4 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[4] or p1[4] or 0 if per == 0 then per = p1[4] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R4", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 396 } },
@@ -493,11 +480,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 462 } },
 				},
 				DC_Bl5 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[5] or p1[5] or 0 if per == 0 then per = p1[5] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R5", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 462 } },
@@ -555,11 +539,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 528 } },
 				},
 				DC_Bl6 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[6] or p1[6] or 0 if per == 0 then per = p1[6] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R6", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 528 } },
@@ -617,11 +598,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 594 } },
 				},
 				DC_Bl7 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[7] or p1[7] or 0 if per == 0 then per = p1[7] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R7", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 594 } },
@@ -679,11 +657,8 @@
 					ViewInfo = OperatorInfo { Pos = { 220, 660 } },
 				},
 				DC_Bl8 = Blur {
-					CtrlWZoom = false,
+					PassThrough = true,
 					Inputs = {
-						LockXY = Input { Value = 0, },
-						XBlurSize = Input { Value = 0, },
-						YBlurSize = Input { Value = 0, Expression = ":local C = DC_Ctrl local mode = C.Mode local function cfd(z) z = z + 719468; local era = math.floor(z / 146097); local doe = z - era * 146097; local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365); local y = yoe + era * 400; local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100)); local mp = math.floor((5 * doy + 2) / 153); local d = doy - math.floor((153 * mp + 2) / 5) + 1; local m = mp < 10 and mp + 3 or mp - 9; if m <= 2 then y = y + 1 end; return y, m, d end local function fmt(n) local s, per = {}, {} if mode == 1 then local y, m, d = cfd(n) local f = C.DateFmt local D = string.format(\"%02d\", d); local M = string.format(\"%02d\", m) local Y2 = string.format(\"%02d\", y % 100); local Y4 = string.format(\"%04d\", y) local parts if f == 1 then parts = {{D, 1}, {\"/\", 0}, {M, 30.44}, {\"/\", 0}, {Y2, 365.25}} elseif f == 2 then parts = {{M, 30.44}, {\".\", 0}, {D, 1}, {\".\", 0}, {Y2, 365.25}} elseif f == 3 then parts = {{D, 1}, {\".\", 0}, {M, 30.44}} else parts = {{D, 1}, {\".\", 0}, {M, 30.44}, {\".\", 0}, {Y2, 365.25}} end for i = #parts, 1, -1 do local str, u = parts[i][1], parts[i][2]; local L = #str for j = L, 1, -1 do s[#s + 1] = string.sub(str, j, j); per[#per + 1] = (u == 0) and 0 or u * 10 ^ (L - j) end end else local str = string.format(\"%.0f\", math.abs(n)); local L = #str; local dg = 0 for j = L, 1, -1 do if C.Thousands == 1 and dg > 0 and dg % 3 == 0 then s[#s + 1] = \",\"; per[#per + 1] = 0 end s[#s + 1] = string.sub(str, j, j); per[#per + 1] = 10 ^ dg; dg = dg + 1 end if n < 0 then s[#s + 1] = \"-\"; per[#per + 1] = 0 end end return s, per end local function cw(c) if c == nil or c == \"\" then return 0 end; if string.find(c, \"[%.,:/]\") then return C.SepW end; if c == \"-\" then return 0.7 end; return 1 end local function lay(s) local tot = 0; for i = 1, #s do tot = tot + cw(s[i]) end; local x, acc = {}, 0; for i = 1, 8 do local w = cw(s[i]); x[i] = tot / 2 - acc - w / 2; acc = acc + w end; return x, tot end local V = C.V; local n = math.floor(V + 1e-9); local F = V - n; if F < 1e-6 then F = 0 end local s0, p0 = fmt(n); local s1, p1 = fmt(n + 1) local per = p0[8] or p1[8] or 0 if per == 0 then per = p1[8] or 0 end if per == 0 or C.MB <= 0 then return 0 end local cells = C.Spd / per local cellpx = C.Step * C.FH local b = math.min(cells * cellpx * 0.5 * C.MB, cellpx * 2.5 * C.MB) return b * 333 / C.FW", },
 						Input = Input { SourceOp = "DC_R8", Source = "Output", },
 					},
 					ViewInfo = OperatorInfo { Pos = { 330, 660 } },
