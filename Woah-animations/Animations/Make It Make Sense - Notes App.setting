@@ -7,6 +7,9 @@
 				Input2 = InstanceInput { SourceOp = "NoteTitle", Source = "StyledText", Name = "Note Title", },
 				Input3 = InstanceInput { SourceOp = "NoteBody", Source = "StyledText", Name = "Note Body", },
 				Input4 = InstanceInput { SourceOp = "Done", Source = "StyledText", Name = "Done Label", },
+				InputTitleSize = InstanceInput { SourceOp = "NoteTitle", Source = "Size", Name = "Title Size", Default = 0.032, },
+				InputBodySize = InstanceInput { SourceOp = "NoteBody", Source = "Size", Name = "Body Size", Default = 0.024, },
+				InputButtonSize = InstanceInput { SourceOp = "AddNoteLabel", Source = "Size", Name = "Button Text Size", Default = 0.0408, },
 				Input5 = InstanceInput { SourceOp = "PaletteCard", Source = "TopLeftRed", Name = "Card", ControlGroup = 1, },
 				Input6 = InstanceInput { SourceOp = "PaletteCard", Source = "TopLeftGreen", ControlGroup = 1, },
 				Input7 = InstanceInput { SourceOp = "PaletteCard", Source = "TopLeftBlue", ControlGroup = 1, },
@@ -85,7 +88,7 @@
 						Font = Input { Value = "Helvetica Neue", },
 						Style = Input { Value = "Medium", },
 						Size = Input { Value = 0.0408, },
-						Center = Input { Value = { 0.5, 0.491 }, },
+						Center = Input { Value = { 0.5, 0.5019 }, },
 						Red1 = Input { Value = 1.0, Expression = "PaletteAccent.TopLeftRed", },
 						Green1 = Input { Value = 0.835294, Expression = "PaletteAccent.TopLeftGreen", },
 						Blue1 = Input { Value = 0.309804, Expression = "PaletteAccent.TopLeftBlue", },
@@ -145,7 +148,7 @@
 				EllipseMask8 = EllipseMask {
 					Inputs = {
 						UseFrameFormatSettings = Input { Value = 1, },
-						Center = Input { Value = { 0.6008, 0.491 }, },
+						Center = Input { Value = { 0.6008, 0.5 }, },
 						Width = Input { SourceOp = "Spline7", Source = "Value", },
 						Height = Input { SourceOp = "Spline7", Source = "Value", },
 					},
@@ -189,7 +192,7 @@
 				EllipseMask12 = EllipseMask {
 					Inputs = {
 						UseFrameFormatSettings = Input { Value = 1, },
-						Center = Input { Value = { 0.6008, 0.491 }, },
+						Center = Input { Value = { 0.6008, 0.5 }, },
 						Width = Input { SourceOp = "Spline11", Source = "Value", },
 						Height = Input { SourceOp = "Spline11", Source = "Value", },
 					},

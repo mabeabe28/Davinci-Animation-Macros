@@ -262,7 +262,7 @@
 				},
 				SV_Logo = Loader {
 					Clips = {
-						Clip { ID = "Clip1", Filename = "/Users/paoloabeabe/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Macros/Woah-animations/Brands/Sky Voice Assets/Sky Voice Logo.png", FormatID = "PNGFormat", StartFrame = -1, LengthSetManually = true, TrimIn = 0, TrimOut = 0, ExtendFirst = 0, ExtendLast = 0, Loop = 0, AspectMode = 0, Depth = 0, TimeCode = 0, GlobalStart = 0, GlobalEnd = 0 },
+						Clip { ID = "Clip1", Filename = "/Users/paoloabeabe/Library/Application Support/Blackmagic Design/DaVinci Resolve/Fusion/Macros/Woah-animations/Animations/Brands/Sky Voice Assets/Sky Voice Logo.png", FormatID = "PNGFormat", StartFrame = -1, LengthSetManually = true, TrimIn = 0, TrimOut = 0, ExtendFirst = 0, ExtendLast = 0, Loop = 0, AspectMode = 0, Depth = 0, TimeCode = 0, GlobalStart = 0, GlobalEnd = 0 },
 					},
 					CtrlWZoom = false,
 					Inputs = {
